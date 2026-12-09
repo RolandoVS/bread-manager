@@ -17,11 +17,41 @@ Hecha con Next.js (PWA en español) y Supabase.
 ## Puesta en marcha
 
 1. Crea un proyecto en [Supabase](https://supabase.com) (plan gratis).
-2. En Supabase > SQL Editor, ejecuta en orden:
-   - `supabase/migrations/20261209000000_lote1_base.sql`
-   - `supabase/seed.sql` (crea la sucursal y los 7 proveedores)
-   
-   O con la CLI: `npx supabase link` y luego `npx supabase db push`.
+2. Crea las tablas y carga los datos iniciales. Hay dos formas; la **opción A** es la más sencilla.
+
+   **Opción A: desde el navegador (SQL Editor)**
+
+   1. Entra a [supabase.com/dashboard](https://supabase.com/dashboard) y abre tu proyecto.
+   2. En el menú de la izquierda, haz clic en **SQL Editor**.
+   3. Haz clic en **New query** (o el botón **+**) para abrir una consulta vacía.
+   4. En tu computadora, abre el archivo `supabase/migrations/20261209000000_lote1_base.sql`
+      con cualquier editor (VS Code, TextEdit), selecciona todo y cópialo.
+   5. Pégalo en el editor de Supabase y haz clic en **Run** (o Cmd + Enter).
+      Debe decir **Success. No rows returned**. Esto crea las tablas, los roles y los permisos.
+   6. Abre otra consulta nueva con **New query**.
+   7. Copia todo el contenido de `supabase/seed.sql`, pégalo y haz clic en **Run**.
+      Esto crea la sucursal y los 7 proveedores.
+   8. Para comprobarlo, ve a **Table Editor** en el menú de la izquierda: debes ver la tabla
+      `providers` con 7 filas y `branches` con 1 fila.
+
+   Ejecuta cada archivo **una sola vez** y en ese orden. Si corres la migración dos veces,
+   Supabase marcará un error de que los tipos o tablas ya existen; no pasa nada, ya estaban creados.
+
+   **Opción B: desde la terminal (Supabase CLI)**
+
+   Necesitas el *Project ref* de tu proyecto: es el código que aparece en la URL del dashboard
+   (`supabase.com/dashboard/project/<project-ref>`) y en **Project Settings > General**.
+   También necesitas la contraseña de la base de datos que elegiste al crear el proyecto.
+
+   ```bash
+   npx supabase login                         # abre el navegador para iniciar sesión
+   npx supabase init                          # crea supabase/config.toml (responde "N" a las preguntas)
+   npx supabase link --project-ref <project-ref>   # pide la contraseña de la base de datos
+   npx supabase db push --remote --include-seed    # aplica la migración y luego seed.sql
+   ```
+
+   Después comprueba en **Table Editor** igual que en el paso 8 de la opción A.
+
 3. Copia `.env.example` como `.env.local` y llena la URL y la llave pública (Project Settings > API).
 4. Instala y arranca:
 
