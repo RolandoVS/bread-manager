@@ -6,8 +6,8 @@ import { ROLE_LABEL } from "@/lib/types";
 
 const LINKS = [
   { href: "/", label: "Inicio" },
-  { href: "/panes", label: "Panes" },
-  { href: "/proveedores", label: "Proveedores" },
+  { href: "/breads", label: "Panes" },
+  { href: "/providers", label: "Proveedores" },
 ];
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
@@ -47,7 +47,7 @@ async function OwnerLink() {
   const { profile } = await requireProfile();
   if (profile.role !== "owner") return null;
   return (
-    <Link href="/equipo" className="hover:text-miel">
+    <Link href="/team" className="hover:text-miel">
       Equipo
     </Link>
   );

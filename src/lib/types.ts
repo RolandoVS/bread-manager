@@ -1,8 +1,8 @@
 export type UserRole = "staff" | "manager" | "owner";
-export type BreadUnit = "pieza" | "charola";
-export type BreadCategory = "pan_caliente" | "pan_frio" | "galletas" | "baguettes" | "otros";
-export type OrderMode = "programado" | "cuando_sea";
-export type PaymentTerms = "semanal" | "contra_entrega";
+export type BreadUnit = "piece" | "tray";
+export type BreadCategory = "hot_bread" | "cold_bread" | "cookies" | "baguettes" | "other";
+export type OrderMode = "scheduled" | "anytime";
+export type PaymentTerms = "weekly" | "on_delivery";
 
 export interface Profile {
   id: string;
@@ -53,24 +53,24 @@ export const ROLE_LABEL: Record<UserRole, string> = {
 };
 
 export const CATEGORY_LABEL: Record<BreadCategory, string> = {
-  pan_caliente: "Pan caliente",
-  pan_frio: "Pan frío",
-  galletas: "Galletas",
+  hot_bread: "Pan caliente",
+  cold_bread: "Pan frío",
+  cookies: "Galletas",
   baguettes: "Baguettes",
-  otros: "Otros",
+  other: "Otros",
 };
 
-export const UNIT_LABEL: Record<BreadUnit, string> = { pieza: "Pieza", charola: "Charola" };
+export const UNIT_LABEL: Record<BreadUnit, string> = { piece: "Pieza", tray: "Charola" };
 
 export const PAYMENT_LABEL: Record<PaymentTerms, string> = {
-  semanal: "Semanal",
-  contra_entrega: "Contra entrega",
+  weekly: "Semanal",
+  on_delivery: "Contra entrega",
 };
 
 export const DAY_LABEL = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
 export function describeOrderRule(p: Pick<Provider, "order_mode" | "lead_time_hours" | "delivery_days">) {
-  if (p.order_mode === "programado") {
+  if (p.order_mode === "scheduled") {
     const days =
       p.delivery_days.length === 7
         ? "todos los días"

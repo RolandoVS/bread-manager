@@ -17,14 +17,14 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
 
 async function LoginForms({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
   const sp = await searchParams;
-  const mode = sp.modo === "registro" ? "registro" : "entrar";
+  const mode = sp.mode === "signup" ? "signup" : "signin";
   const error = typeof sp.error === "string" ? sp.error : undefined;
   const ok = typeof sp.ok === "string" ? sp.ok : undefined;
 
   return (
     <Card>
       <Notice error={error} ok={ok} />
-      {mode === "entrar" ? (
+      {mode === "signin" ? (
         <form action={signIn} className="flex flex-col gap-4">
           <Field label="Correo">
             <input name="email" type="email" autoComplete="email" required className={inputClass} />
@@ -33,7 +33,7 @@ async function LoginForms({ searchParams }: { searchParams: PageProps<"/login">[
             <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
           </Field>
           <button className={buttonClass}>Entrar</button>
-          <Link href="/login?modo=registro" className="text-center text-sm text-canela underline">
+          <Link href="/login?mode=signup" className="text-center text-sm text-canela underline">
             Crear una cuenta
           </Link>
         </form>

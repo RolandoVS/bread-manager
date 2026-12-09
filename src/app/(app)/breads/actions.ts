@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 import { requireManager } from "@/lib/auth";
 import type { BreadCategory, BreadUnit } from "@/lib/types";
 
-const CATEGORIES: BreadCategory[] = ["pan_caliente", "pan_frio", "galletas", "baguettes", "otros"];
-const UNITS: BreadUnit[] = ["pieza", "charola"];
+const CATEGORIES: BreadCategory[] = ["hot_bread", "cold_bread", "cookies", "baguettes", "other"];
+const UNITS: BreadUnit[] = ["piece", "tray"];
 
 function optionalInt(v: FormDataEntryValue | null): number | null {
   const s = String(v ?? "").trim();
@@ -16,7 +16,7 @@ function optionalInt(v: FormDataEntryValue | null): number | null {
 }
 
 function fail(msg: string): never {
-  redirect("/panes?error=" + encodeURIComponent(msg));
+  redirect("/breads?error=" + encodeURIComponent(msg));
 }
 
 function parseBread(formData: FormData) {
@@ -33,7 +33,7 @@ function parseBread(formData: FormData) {
     name,
     category,
     unit,
-    pieces_per_tray: unit === "charola" ? pieces : null,
+    pieces_per_tray: unit === "tray" ? pieces : null,
     par_level: par,
   };
 }
@@ -42,8 +42,8 @@ export async function createBread(formData: FormData) {
   const { supabase } = await requireManager();
   const { error } = await supabase.from("breads").insert(parseBread(formData));
   if (error) fail(error.code === "23505" ? "Ya existe un pan con ese nombre." : error.message);
-  revalidatePath("/panes");
-  redirect("/panes?ok=" + encodeURIComponent("Pan agregado."));
+  revalidatePath("/breads");
+  redirect("/breads?ok=" + encodeURIComponent("Pan agregado."));
 }
 
 export async function updateBread(formData: FormData) {
@@ -51,8 +51,8 @@ export async function updateBread(formData: FormData) {
   const id = String(formData.get("id"));
   const { error } = await supabase.from("breads").update(parseBread(formData)).eq("id", id);
   if (error) fail(error.code === "23505" ? "Ya existe un pan con ese nombre." : error.message);
-  revalidatePath("/panes");
-  redirect("/panes?ok=" + encodeURIComponent("Cambios guardados."));
+  revalidatePath("/breads");
+  redirect("/breads?ok=" + encodeURIComponent("Cambios guardados."));
 }
 
 export async function toggleBread(formData: FormData) {
@@ -61,6 +61,6 @@ export async function toggleBread(formData: FormData) {
   const active = formData.get("active") === "true";
   const { error } = await supabase.from("breads").update({ active: !active }).eq("id", id);
   if (error) fail(error.message);
-  revalidatePath("/panes");
-  redirect("/panes");
+  revalidatePath("/breads");
+  redirect("/breads");
 }

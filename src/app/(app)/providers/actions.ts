@@ -23,11 +23,11 @@ function parseProvider(formData: FormData, path: string) {
     .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
 
   if (!name) fail(path, "El proveedor necesita un nombre.");
-  if (!["programado", "cuando_sea"].includes(order_mode)) fail(path, "Elige cómo se pide.");
-  if (!["semanal", "contra_entrega"].includes(payment_terms)) fail(path, "Elige la forma de pago.");
+  if (!["scheduled", "anytime"].includes(order_mode)) fail(path, "Elige cómo se pide.");
+  if (!["weekly", "on_delivery"].includes(payment_terms)) fail(path, "Elige la forma de pago.");
   if (!Number.isInteger(lead) || lead < 0) fail(path, "Las horas deben ser un número entero.");
   if (min_order !== null && (!Number.isInteger(min_order) || min_order < 0)) fail(path, "Pedido mínimo no válido.");
-  if (order_mode === "programado" && delivery_days.length === 0) {
+  if (order_mode === "scheduled" && delivery_days.length === 0) {
     fail(path, "Marca al menos un día de entrega.");
   }
 
@@ -37,7 +37,7 @@ function parseProvider(formData: FormData, path: string) {
     whatsapp: String(formData.get("whatsapp") ?? "").replace(/[^\d+]/g, "") || null,
     order_mode,
     lead_time_hours: lead,
-    delivery_days: order_mode === "programado" ? delivery_days : [],
+    delivery_days: order_mode === "scheduled" ? delivery_days : [],
     cutoff_time: cutoff || null,
     payment_terms,
     min_order,
@@ -46,7 +46,7 @@ function parseProvider(formData: FormData, path: string) {
 }
 
 export async function createProvider(formData: FormData) {
-  const path = "/proveedores/nuevo";
+  const path = "/providers/new";
   const { supabase } = await requireManager();
   const { data, error } = await supabase
     .from("providers")
@@ -54,17 +54,17 @@ export async function createProvider(formData: FormData) {
     .select("id")
     .single();
   if (error) fail(path, error.code === "23505" ? "Ya existe un proveedor con ese nombre." : error.message);
-  revalidatePath("/proveedores");
-  redirect(`/proveedores/${data.id}?ok=${encodeURIComponent("Proveedor creado.")}`);
+  revalidatePath("/providers");
+  redirect(`/providers/${data.id}?ok=${encodeURIComponent("Proveedor creado.")}`);
 }
 
 export async function updateProvider(formData: FormData) {
   const id = String(formData.get("id"));
-  const path = `/proveedores/${id}`;
+  const path = `/providers/${id}`;
   const { supabase } = await requireManager();
   const { error } = await supabase.from("providers").update(parseProvider(formData, path)).eq("id", id);
   if (error) fail(path, error.code === "23505" ? "Ya existe un proveedor con ese nombre." : error.message);
-  revalidatePath("/proveedores");
+  revalidatePath("/providers");
   redirect(`${path}?ok=${encodeURIComponent("Cambios guardados.")}`);
 }
 
@@ -73,15 +73,15 @@ export async function toggleProvider(formData: FormData) {
   const active = formData.get("active") === "true";
   const { supabase } = await requireManager();
   const { error } = await supabase.from("providers").update({ active: !active }).eq("id", id);
-  if (error) fail(`/proveedores/${id}`, error.message);
-  revalidatePath("/proveedores");
-  redirect(`/proveedores/${id}`);
+  if (error) fail(`/providers/${id}`, error.message);
+  revalidatePath("/providers");
+  redirect(`/providers/${id}`);
 }
 
-// Guarda un precio nuevo con vigencia desde hoy (se conserva el historial).
+// Save a new price valid from today (price history is kept).
 export async function setPrice(formData: FormData) {
   const providerId = String(formData.get("provider_id"));
-  const path = `/proveedores/${providerId}`;
+  const path = `/providers/${providerId}`;
   const breadId = String(formData.get("bread_id"));
   const price = Number(String(formData.get("price_mxn") ?? "").replace(",", "."));
   if (!breadId) fail(path, "Elige un pan.");
@@ -100,11 +100,11 @@ export async function setPrice(formData: FormData) {
   redirect(`${path}?ok=${encodeURIComponent("Precio guardado.")}`);
 }
 
-// Quita el pan de este proveedor (borra su historial de precios con él).
+// Remove the bread from this provider (deletes its price history too).
 export async function removeBreadFromProvider(formData: FormData) {
   const providerId = String(formData.get("provider_id"));
   const breadId = String(formData.get("bread_id"));
-  const path = `/proveedores/${providerId}`;
+  const path = `/providers/${providerId}`;
   const { supabase } = await requireManager();
   const { error } = await supabase
     .from("provider_prices")

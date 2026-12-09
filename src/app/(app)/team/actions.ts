@@ -9,9 +9,9 @@ export async function updateMember(formData: FormData) {
   const { profile, supabase } = await requireOwner();
   const id = String(formData.get("id"));
   const role = String(formData.get("role")) as UserRole;
-  if (!["staff", "manager", "owner"].includes(role)) redirect("/equipo?error=" + encodeURIComponent("Rol no válido."));
+  if (!["staff", "manager", "owner"].includes(role)) redirect("/team?error=" + encodeURIComponent("Rol no válido."));
   if (id === profile.id && role !== "owner") {
-    redirect("/equipo?error=" + encodeURIComponent("No puedes quitarte el rol de dueño."));
+    redirect("/team?error=" + encodeURIComponent("No puedes quitarte el rol de dueño."));
   }
   const { error } = await supabase
     .from("profiles")
@@ -21,7 +21,7 @@ export async function updateMember(formData: FormData) {
       phone: String(formData.get("phone") ?? "").replace(/[^\d+]/g, "") || null,
     })
     .eq("id", id);
-  if (error) redirect("/equipo?error=" + encodeURIComponent(error.message));
-  revalidatePath("/equipo");
-  redirect("/equipo?ok=" + encodeURIComponent("Guardado."));
+  if (error) redirect("/team?error=" + encodeURIComponent(error.message));
+  revalidatePath("/team");
+  redirect("/team?ok=" + encodeURIComponent("Guardado."));
 }

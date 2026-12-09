@@ -1,90 +1,115 @@
 # BreadManager
 
-App para controlar el pan de la cafetería: inventario, pedidos a proveedores y reportes.
-Hecha con Next.js (PWA en español) y Supabase.
+An app to manage the coffee shop's bread: inventory counts, orders to providers, and reports.
+Built with Next.js (an installable web app, or PWA) and Supabase.
 
-## Lotes
+The codebase, database and docs are in English. The app's screens are in Spanish for the staff.
 
-| Lote | Contenido | Estado |
+## Batches
+
+| Batch | Scope | Status |
 | --- | --- | --- |
-| 1. Base | Base de datos, login y roles, catálogo de panes y proveedores con precios | Listo |
-| 2. Conteo | Formulario de 12:00 y 19:30 y tablero de estado | Pendiente |
-| 3. Recordatorios | Push a la hora del conteo y avisos escalados | Pendiente |
-| 4. Pedidos | Pedido diario sugerido, aprobación y envío por WhatsApp | Pendiente |
-| 5. Recepción y pagos | Contra entrega y conciliación semanal | Pendiente |
-| 6. Reportes | Ventas y merma | Pendiente |
+| 1. Base | Database, login and roles, bread and provider catalog with prices | Done |
+| 2. Counts | 12:00 and 19:30 count form and status dashboard | Pending |
+| 3. Reminders | Push reminder at count time and escalating alerts | Pending |
+| 4. Orders | Daily suggested order, manager approval, send by WhatsApp | Pending |
+| 5. Receiving and payments | Pay on delivery and weekly reconciliation | Pending |
+| 6. Reports | Sales and waste | Pending |
 
-## Puesta en marcha
+## Setup
 
-1. Crea un proyecto en [Supabase](https://supabase.com) (plan gratis).
-2. Crea las tablas y carga los datos iniciales. Hay dos formas; la **opción A** es la más sencilla.
+### 1. Create a Supabase project
 
-   **Opción A: desde el navegador (SQL Editor)**
+Go to [supabase.com](https://supabase.com), sign in and create a new project (the free plan is enough).
+Write down the **database password** you choose; you only need it for option B below.
 
-   1. Entra a [supabase.com/dashboard](https://supabase.com/dashboard) y abre tu proyecto.
-   2. En el menú de la izquierda, haz clic en **SQL Editor**.
-   3. Haz clic en **New query** (o el botón **+**) para abrir una consulta vacía.
-   4. En tu computadora, abre el archivo `supabase/migrations/20261209000000_lote1_base.sql`
-      con cualquier editor (VS Code, TextEdit), selecciona todo y cópialo.
-   5. Pégalo en el editor de Supabase y haz clic en **Run** (o Cmd + Enter).
-      Debe decir **Success. No rows returned**. Esto crea las tablas, los roles y los permisos.
-   6. Abre otra consulta nueva con **New query**.
-   7. Copia todo el contenido de `supabase/seed.sql`, pégalo y haz clic en **Run**.
-      Esto crea la sucursal y los 7 proveedores.
-   8. Para comprobarlo, ve a **Table Editor** en el menú de la izquierda: debes ver la tabla
-      `providers` con 7 filas y `branches` con 1 fila.
+### 2. Create the tables and load the initial data
 
-   Ejecuta cada archivo **una sola vez** y en ese orden. Si corres la migración dos veces,
-   Supabase marcará un error de que los tipos o tablas ya existen; no pasa nada, ya estaban creados.
+There are two ways. **Option A is the simplest.**
 
-   **Opción B: desde la terminal (Supabase CLI)**
+**Option A: in the browser (SQL Editor)**
 
-   Necesitas el *Project ref* de tu proyecto: es el código que aparece en la URL del dashboard
-   (`supabase.com/dashboard/project/<project-ref>`) y en **Project Settings > General**.
-   También necesitas la contraseña de la base de datos que elegiste al crear el proyecto.
+1. Open [supabase.com/dashboard](https://supabase.com/dashboard) and select your project.
+2. In the left menu, click **SQL Editor**.
+3. Click **New query** (or the **+** button) to open an empty query.
+4. On your computer, open `supabase/migrations/20261209000000_batch1_base.sql` in any editor
+   (VS Code, TextEdit), select everything and copy it.
+5. Paste it into the Supabase editor and click **Run** (or Cmd + Enter).
+   It should say **Success. No rows returned**. This creates the tables, roles and permissions.
+6. Open another empty query with **New query**.
+7. Copy everything in `supabase/seed.sql`, paste it and click **Run**.
+   This creates the branch and the 7 providers.
+8. To check it worked, open **Table Editor** in the left menu: the `providers` table should have
+   7 rows and `branches` should have 1 row.
 
-   ```bash
-   npx supabase login                         # abre el navegador para iniciar sesión
-   npx supabase init                          # crea supabase/config.toml (responde "N" a las preguntas)
-   npx supabase link --project-ref <project-ref>   # pide la contraseña de la base de datos
-   npx supabase db push --remote --include-seed    # aplica la migración y luego seed.sql
-   ```
+Run each file **once**, in that order. Running the migration a second time fails with errors saying
+the types or tables already exist; that's harmless, they were already created.
 
-   Después comprueba en **Table Editor** igual que en el paso 8 de la opción A.
+**Option B: from the terminal (Supabase CLI)**
 
-3. Copia `.env.example` como `.env.local` y llena la URL y la llave pública (Project Settings > API).
-4. Instala y arranca:
+You need your project's *Project ref*: it's the code in the dashboard URL
+(`supabase.com/dashboard/project/<project-ref>`), also shown in **Project Settings > General**.
+You also need the database password from step 1.
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+```bash
+npx supabase login                               # opens the browser to sign in
+npx supabase init                                # creates supabase/config.toml (answer "N" to the questions)
+npx supabase link --project-ref <project-ref>    # asks for the database password
+npx supabase db push --remote --include-seed     # applies the migration, then seed.sql
+```
 
-5. Abre http://localhost:3000 y crea tu cuenta. **La primera cuenta es la del dueño**; las siguientes
-   entran como personal y el dueño les asigna su rol en **Equipo**.
+Then check the tables in **Table Editor** as in step 8 of option A.
 
-Si en Supabase está activada la confirmación por correo (Authentication > Providers > Email),
-cada persona debe confirmar su correo antes de entrar.
+### 3. Configure environment variables
+
+Copy `.env.example` to `.env.local` and fill in your project's URL and publishable key
+(**Project Settings > API** in Supabase).
+
+### 4. Install and run
+
+```bash
+npm install
+npm run dev
+```
+
+### 5. Create the owner account
+
+Open http://localhost:3000 and create your account. **The first account becomes the owner.**
+Later accounts start as staff, and the owner assigns their role in **Equipo** (Team).
+
+If email confirmation is enabled in Supabase (**Authentication > Providers > Email**), each person
+must confirm their email before signing in.
 
 ## Roles
 
-| Rol | Puede |
+| Role | In the app | Can |
+| --- | --- | --- |
+| `staff` | Personal | View the catalog (and, from batch 2, submit counts) |
+| `manager` | Gerente | Edit breads, providers and prices |
+| `owner` | Dueño | Everything above, plus assign roles |
+
+Permissions are enforced in the database with row level security (RLS), not only in the UI.
+
+## Provider rules
+
+- **`scheduled`**: delivers on fixed days; the order must arrive a set number of hours before
+  the delivery (Nuup 48 h, P23 24 h).
+- **`anytime`**: order at any time; delivery takes a set number of hours
+  (Tía, Mariana and Ana Paty 24 h; Ana Torre 48 h; Share the Joy 2 to 3 days, planned as 72 h).
+
+Prices are stored with a start date (`valid_from`), so changing a price keeps the history.
+
+## Project structure
+
+| Path | What it holds |
 | --- | --- |
-| Personal | Ver el catálogo (y, en el lote 2, hacer conteos) |
-| Gerente | Editar panes, proveedores y precios |
-| Dueño | Todo lo anterior y asignar roles |
-
-Los permisos se aplican en la base de datos con RLS, no solo en la pantalla.
-
-## Reglas de proveedores
-
-- **Programado**: entrega en días fijos; el pedido debe llegar cierto número de horas antes
-  (Nuup 48 h, P23 24 h).
-- **Cuando sea**: se pide en cualquier momento y la entrega tarda cierto número de horas
-  (Tía, Mariana y Ana Paty 24 h; Ana Torre 48 h; Share the Joy de 2 a 3 días, se planea con 72 h).
-
-Los precios se guardan con fecha de vigencia, así que cambiar un precio conserva el historial.
+| `supabase/migrations/` | Database schema, one file per batch |
+| `supabase/seed.sql` | Initial branch and providers |
+| `src/app/login/` | Sign in and sign up |
+| `src/app/(app)/` | Signed-in screens: home, `breads`, `providers`, `team` |
+| `src/lib/` | Supabase clients, auth helpers, shared types and Spanish labels |
+| `src/proxy.ts` | Refreshes the session and redirects signed-out users to `/login` |
 
 ## Hosting
 
-Vercel (plan Pro para uso comercial) o Cloudflare. Configura las mismas dos variables de entorno.
+Vercel (the Pro plan for commercial use) or Cloudflare. Set the same two environment variables there.

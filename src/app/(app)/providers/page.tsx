@@ -30,7 +30,7 @@ async function Proveedores() {
       <PageTitle
         action={
           canEdit && (
-            <Link href="/proveedores/nuevo" className={buttonClass}>
+            <Link href="/providers/new" className={buttonClass}>
               Agregar proveedor
             </Link>
           )
@@ -52,7 +52,7 @@ async function Proveedores() {
             {providers.map((p) => (
               <tr key={p.id} className={`border-t border-borde ${p.active ? "" : "text-texto/60"}`}>
                 <td className="px-4 py-3 font-semibold">
-                  <Link href={`/proveedores/${p.id}`} className="underline decoration-borde hover:text-canela">
+                  <Link href={`/providers/${p.id}`} className="underline decoration-borde hover:text-canela">
                     {p.name}
                   </Link>
                   {!p.active && " (inactivo)"}

@@ -4,7 +4,7 @@ import { Card, Notice, PageTitle } from "@/components/ui";
 import { ProviderForm } from "@/components/provider-form";
 import { createProvider } from "../actions";
 
-export default function NuevoProveedorPage({ searchParams }: PageProps<"/proveedores/nuevo">) {
+export default function NuevoProveedorPage({ searchParams }: PageProps<"/providers/new">) {
   return (
     <>
       <PageTitle>Nuevo proveedor</PageTitle>
@@ -15,7 +15,7 @@ export default function NuevoProveedorPage({ searchParams }: PageProps<"/proveed
   );
 }
 
-async function Nuevo({ searchParams }: { searchParams: PageProps<"/proveedores/nuevo">["searchParams"] }) {
+async function Nuevo({ searchParams }: { searchParams: PageProps<"/providers/new">["searchParams"] }) {
   const sp = await searchParams;
   await requireManager();
   return (

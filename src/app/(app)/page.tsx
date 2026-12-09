@@ -35,14 +35,14 @@ async function Home({ searchParams }: { searchParams: PageProps<"/">["searchPara
         <Card>
           <p className="font-display text-4xl font-bold text-canela">{breads ?? 0}</p>
           <h2 className="mt-1 font-semibold">Panes activos</h2>
-          <Link href="/panes" className="mt-3 inline-block text-sm text-canela underline">
+          <Link href="/breads" className="mt-3 inline-block text-sm text-canela underline">
             {canEdit ? "Ver y editar" : "Ver"} panes
           </Link>
         </Card>
         <Card>
           <p className="font-display text-4xl font-bold text-canela">{providers ?? 0}</p>
           <h2 className="mt-1 font-semibold">Proveedores</h2>
-          <Link href="/proveedores" className="mt-3 inline-block text-sm text-canela underline">
+          <Link href="/providers" className="mt-3 inline-block text-sm text-canela underline">
             {canEdit ? "Ver y editar" : "Ver"} proveedores
           </Link>
         </Card>

@@ -4,7 +4,7 @@ import { CATEGORY_LABEL, UNIT_LABEL, type Bread, type BreadCategory } from "@/li
 import { Card, Field, Loading, Notice, PageTitle, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { createBread, toggleBread, updateBread } from "./actions";
 
-export default function PanesPage({ searchParams }: PageProps<"/panes">) {
+export default function PanesPage({ searchParams }: PageProps<"/breads">) {
   return (
     <>
       <PageTitle>Panes</PageTitle>
@@ -15,11 +15,11 @@ export default function PanesPage({ searchParams }: PageProps<"/panes">) {
   );
 }
 
-async function Panes({ searchParams }: { searchParams: PageProps<"/panes">["searchParams"] }) {
+async function Panes({ searchParams }: { searchParams: PageProps<"/breads">["searchParams"] }) {
   const sp = await searchParams;
   const { profile, supabase } = await requireProfile();
   const canEdit = profile.role !== "staff";
-  const editId = typeof sp.editar === "string" ? sp.editar : undefined;
+  const editId = typeof sp.edit === "string" ? sp.edit : undefined;
   const { data } = await supabase
     .from("breads")
     .select("*")
@@ -67,13 +67,13 @@ async function Panes({ searchParams }: { searchParams: PageProps<"/panes">["sear
                     <td className="px-4 py-3">{CATEGORY_LABEL[b.category]}</td>
                     <td className="px-4 py-3">
                       {UNIT_LABEL[b.unit]}
-                      {b.unit === "charola" && b.pieces_per_tray ? ` de ${b.pieces_per_tray}` : ""}
+                      {b.unit === "tray" && b.pieces_per_tray ? ` de ${b.pieces_per_tray}` : ""}
                     </td>
                     <td className="px-4 py-3">{b.par_level ?? "—"}</td>
                     <td className="px-4 py-3">{b.active ? "Activo" : "Inactivo"}</td>
                     {canEdit && (
                       <td className="flex justify-end gap-2 px-4 py-2">
-                        <a href={`/panes?editar=${b.id}`} className={secondaryButtonClass}>
+                        <a href={`/breads?edit=${b.id}`} className={secondaryButtonClass}>
                           Editar
                         </a>
                         <form action={toggleBread}>
@@ -112,7 +112,7 @@ function BreadForm({
         <input name="name" required defaultValue={bread?.name} className={inputClass} />
       </Field>
       <Field label="Categoría">
-        <select name="category" defaultValue={bread?.category ?? "pan_caliente"} className={inputClass}>
+        <select name="category" defaultValue={bread?.category ?? "hot_bread"} className={inputClass}>
           {(Object.keys(CATEGORY_LABEL) as BreadCategory[]).map((c) => (
             <option key={c} value={c}>
               {CATEGORY_LABEL[c]}
@@ -121,9 +121,9 @@ function BreadForm({
         </select>
       </Field>
       <Field label="Unidad">
-        <select name="unit" defaultValue={bread?.unit ?? "pieza"} className={inputClass}>
-          <option value="pieza">Pieza</option>
-          <option value="charola">Charola</option>
+        <select name="unit" defaultValue={bread?.unit ?? "piece"} className={inputClass}>
+          <option value="piece">Pieza</option>
+          <option value="tray">Charola</option>
         </select>
       </Field>
       <Field label="Piezas por charola" hint="Solo si es por charola">
@@ -135,7 +135,7 @@ function BreadForm({
       <div className="flex gap-2 sm:col-span-5">
         <button className={buttonClass}>{submitLabel}</button>
         {cancel && (
-          <a href="/panes" className={secondaryButtonClass}>
+          <a href="/breads" className={secondaryButtonClass}>
             Cancelar
           </a>
         )}

@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Refresca la sesión y valida el usuario con Supabase.
+  // Refresh the session and validate the user with Supabase.
   const { data } = await supabase.auth.getClaims();
   const isPublic = PUBLIC_PATHS.some((p) => request.nextUrl.pathname.startsWith(p));
 

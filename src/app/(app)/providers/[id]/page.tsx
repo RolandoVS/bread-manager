@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { requireProfile } from "@/lib/auth";
-import { PAYMENT_LABEL, describeOrderRule, type Bread, type Provider, type ProviderPrice } from "@/lib/types";
+import { PAYMENT_LABEL, UNIT_LABEL, describeOrderRule, type Bread, type Provider, type ProviderPrice } from "@/lib/types";
 import { Card, Field, Loading, Notice, PageTitle, buttonClass, inputClass, secondaryButtonClass } from "@/components/ui";
 import { ProviderForm } from "@/components/provider-form";
 import { removeBreadFromProvider, setPrice, toggleProvider, updateProvider } from "../actions";
 
 const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 
-export default function ProveedorPage({ params, searchParams }: PageProps<"/proveedores/[id]">) {
+export default function ProveedorPage({ params, searchParams }: PageProps<"/providers/[id]">) {
   return (
     <Suspense fallback={<Loading />}>
       <Proveedor params={params} searchParams={searchParams} />
@@ -21,8 +21,8 @@ async function Proveedor({
   params,
   searchParams,
 }: {
-  params: PageProps<"/proveedores/[id]">["params"];
-  searchParams: PageProps<"/proveedores/[id]">["searchParams"];
+  params: PageProps<"/providers/[id]">["params"];
+  searchParams: PageProps<"/providers/[id]">["searchParams"];
 }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const { profile, supabase } = await requireProfile();
@@ -37,7 +37,7 @@ async function Proveedor({
 
   const breads = (breadRows ?? []) as Pick<Bread, "id" | "name" | "unit" | "active">[];
   const breadName = new Map(breads.map((b) => [b.id, b.name]));
-  // Precio vigente = el más reciente por pan.
+  // Current price = the most recent one per bread.
   const current = new Map<string, ProviderPrice>();
   for (const p of (priceRows ?? []) as ProviderPrice[]) if (!current.has(p.bread_id)) current.set(p.bread_id, p);
   const priced = [...current.values()].sort((a, b) =>
@@ -46,7 +46,7 @@ async function Proveedor({
 
   return (
     <>
-      <PageTitle action={<Link href="/proveedores" className={secondaryButtonClass}>Volver</Link>}>
+      <PageTitle action={<Link href="/providers" className={secondaryButtonClass}>Volver</Link>}>
         {provider.name}
       </PageTitle>
       <Notice error={typeof sp.error === "string" ? sp.error : undefined} ok={typeof sp.ok === "string" ? sp.ok : undefined} />
@@ -92,7 +92,7 @@ async function Proveedor({
         {canEdit &&
           (breads.length === 0 ? (
             <p className="text-sm text-texto">
-              Primero agrega panes en <Link href="/panes" className="underline">Panes</Link>.
+              Primero agrega panes en <Link href="/breads" className="underline">Panes</Link>.
             </p>
           ) : (
             <form action={setPrice} className="grid gap-3 sm:grid-cols-[2fr_1fr_auto] sm:items-end">
@@ -104,7 +104,7 @@ async function Proveedor({
                     .filter((b) => b.active)
                     .map((b) => (
                       <option key={b.id} value={b.id}>
-                        {b.name} ({b.unit})
+                        {b.name} ({UNIT_LABEL[b.unit].toLowerCase()})
                       </option>
                     ))}
                 </select>

@@ -3,8 +3,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-function back(msg: string, mode = "entrar"): never {
-  redirect(`/login?modo=${mode}&error=${encodeURIComponent(msg)}`);
+function back(msg: string, mode = "signin"): never {
+  redirect(`/login?mode=${mode}&error=${encodeURIComponent(msg)}`);
 }
 
 export async function signIn(formData: FormData) {
@@ -23,7 +23,7 @@ export async function signUp(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!fullName || !email || password.length < 8) {
-    back("Escribe tu nombre, correo y una contraseña de al menos 8 caracteres.", "registro");
+    back("Escribe tu nombre, correo y una contraseña de al menos 8 caracteres.", "signup");
   }
 
   const supabase = await createClient();
@@ -32,7 +32,7 @@ export async function signUp(formData: FormData) {
     password,
     options: { data: { full_name: fullName } },
   });
-  if (error) back(error.message, "registro");
+  if (error) back(error.message, "signup");
   if (!data.session) {
     redirect("/login?ok=" + encodeURIComponent("Revisa tu correo para confirmar la cuenta y luego entra."));
   }

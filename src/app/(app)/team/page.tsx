@@ -4,7 +4,7 @@ import { ROLE_LABEL, type Profile, type UserRole } from "@/lib/types";
 import { Loading, Notice, PageTitle, inputClass, secondaryButtonClass } from "@/components/ui";
 import { updateMember } from "./actions";
 
-export default function EquipoPage({ searchParams }: PageProps<"/equipo">) {
+export default function EquipoPage({ searchParams }: PageProps<"/team">) {
   return (
     <>
       <PageTitle>Equipo</PageTitle>
@@ -15,7 +15,7 @@ export default function EquipoPage({ searchParams }: PageProps<"/equipo">) {
   );
 }
 
-async function Equipo({ searchParams }: { searchParams: PageProps<"/equipo">["searchParams"] }) {
+async function Equipo({ searchParams }: { searchParams: PageProps<"/team">["searchParams"] }) {
   const sp = await searchParams;
   const { supabase } = await requireOwner();
   const { data } = await supabase.from("profiles").select("id, full_name, phone, role, branch_id").order("created_at");

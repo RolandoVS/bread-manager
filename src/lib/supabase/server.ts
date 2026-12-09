@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { supabaseEnv } from "./env";
 
-// Crea un cliente nuevo en cada petición (no reutilizar entre peticiones).
+// Create a new client per request (never reuse it across requests).
 export async function createClient() {
   const cookieStore = await cookies();
   const { url, key } = supabaseEnv();
@@ -17,7 +17,7 @@ export async function createClient() {
             cookieStore.set(name, value, options),
           );
         } catch {
-          // Llamado desde un Server Component: el proxy refresca la sesión.
+          // Called from a Server Component: the proxy refreshes the session.
         }
       },
     },

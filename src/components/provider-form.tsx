@@ -24,18 +24,18 @@ export function ProviderForm({
         <input name="whatsapp" inputMode="tel" defaultValue={provider?.whatsapp ?? ""} className={inputClass} />
       </Field>
       <Field label="Forma de pago">
-        <select name="payment_terms" defaultValue={provider?.payment_terms ?? "contra_entrega"} className={inputClass}>
-          <option value="contra_entrega">Contra entrega</option>
-          <option value="semanal">Semanal</option>
+        <select name="payment_terms" defaultValue={provider?.payment_terms ?? "on_delivery"} className={inputClass}>
+          <option value="on_delivery">Contra entrega</option>
+          <option value="weekly">Semanal</option>
         </select>
       </Field>
       <Field
         label="Cómo se pide"
         hint="Programado: entrega en días fijos y el pedido debe llegar con anticipación. Cuando sea: se pide en cualquier momento."
       >
-        <select name="order_mode" defaultValue={provider?.order_mode ?? "cuando_sea"} className={inputClass}>
-          <option value="programado">Programado (días fijos)</option>
-          <option value="cuando_sea">Cuando sea</option>
+        <select name="order_mode" defaultValue={provider?.order_mode ?? "anytime"} className={inputClass}>
+          <option value="scheduled">Programado (días fijos)</option>
+          <option value="anytime">Cuando sea</option>
         </select>
       </Field>
       <Field
