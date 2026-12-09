@@ -62,8 +62,12 @@ Then check the tables in **Table Editor** as in step 8 of option A.
 
 ### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in your project's URL and publishable key
-(**Project Settings > API** in Supabase).
+Copy `.env.example` to `.env.local` and fill in two values:
+
+| Variable | Where to find it |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<project-ref>.supabase.co`, where `<project-ref>` is the code in your dashboard URL. Also shown as **Project URL** in **Project Settings > Data API**, or under the **Connect** button. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | **Project Settings > API Keys**, the key that starts with `sb_publishable_`. |
 
 ### 4. Install and run
 
