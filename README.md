@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BreadManager
 
-## Getting Started
+App para controlar el pan de la cafetería: inventario, pedidos a proveedores y reportes.
+Hecha con Next.js (PWA en español) y Supabase.
 
-First, run the development server:
+## Lotes
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Lote | Contenido | Estado |
+| --- | --- | --- |
+| 1. Base | Base de datos, login y roles, catálogo de panes y proveedores con precios | Listo |
+| 2. Conteo | Formulario de 12:00 y 19:30 y tablero de estado | Pendiente |
+| 3. Recordatorios | Push a la hora del conteo y avisos escalados | Pendiente |
+| 4. Pedidos | Pedido diario sugerido, aprobación y envío por WhatsApp | Pendiente |
+| 5. Recepción y pagos | Contra entrega y conciliación semanal | Pendiente |
+| 6. Reportes | Ventas y merma | Pendiente |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Puesta en marcha
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Crea un proyecto en [Supabase](https://supabase.com) (plan gratis).
+2. En Supabase > SQL Editor, ejecuta en orden:
+   - `supabase/migrations/20261209000000_lote1_base.sql`
+   - `supabase/seed.sql` (crea la sucursal y los 7 proveedores)
+   
+   O con la CLI: `npx supabase link` y luego `npx supabase db push`.
+3. Copia `.env.example` como `.env.local` y llena la URL y la llave pública (Project Settings > API).
+4. Instala y arranca:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-## Learn More
+5. Abre http://localhost:3000 y crea tu cuenta. **La primera cuenta es la del dueño**; las siguientes
+   entran como personal y el dueño les asigna su rol en **Equipo**.
 
-To learn more about Next.js, take a look at the following resources:
+Si en Supabase está activada la confirmación por correo (Authentication > Providers > Email),
+cada persona debe confirmar su correo antes de entrar.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Rol | Puede |
+| --- | --- |
+| Personal | Ver el catálogo (y, en el lote 2, hacer conteos) |
+| Gerente | Editar panes, proveedores y precios |
+| Dueño | Todo lo anterior y asignar roles |
 
-## Deploy on Vercel
+Los permisos se aplican en la base de datos con RLS, no solo en la pantalla.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Reglas de proveedores
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Programado**: entrega en días fijos; el pedido debe llegar cierto número de horas antes
+  (Nuup 48 h, P23 24 h).
+- **Cuando sea**: se pide en cualquier momento y la entrega tarda cierto número de horas
+  (Tía, Mariana y Ana Paty 24 h; Ana Torre 48 h; Share the Joy de 2 a 3 días, se planea con 72 h).
+
+Los precios se guardan con fecha de vigencia, así que cambiar un precio conserva el historial.
+
+## Hosting
+
+Vercel (plan Pro para uso comercial) o Cloudflare. Configura las mismas dos variables de entorno.
